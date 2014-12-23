@@ -1,3 +1,5 @@
+![Pilon](http://s3.amazonaws.com/pilon/pilon_logo.png)
+
 Pilon documentation can be found at http://broadinstitute.org/software/pilon
 
 Binary and source releases can be found at https://github.com/broadinstitute/pilon/releases
