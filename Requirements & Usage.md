@@ -1,5 +1,7 @@
 ### Requirements
 
+Pilon is distributed as a single jar file. Requirements to run it include:
+
 * Java runtime 1.6 or later
 * 8GB or more memory to allocate to the JVM. The amount of memory required depends on the genome, the read data, and how many fixes Pilon needs to make.  Generally, bacterial genomes with ~200x of Illumina coverage will require at least 8GB, though 16GB is recommended.
 
