@@ -1,4 +1,5 @@
-The following description of Pilon's methods is an excerpt from a Pilon manuscript published in PloS ONE (Walker BJ, Abeel T, Shea T, Priest M, Abouelliel A, et al. (2014) Pilon: An Integrated Tool for Comprehensive Microbial Variant Detection and Genome Assembly Improvement. PLoS ONE 9(11): e112963. doi:10.1371/journal.pone.0112963).
+The following description of Pilon's methods of operation is an excerpt from 
+[a Pilon paper published in PloS ONE](http://www.plosone.org/article/info%3Adoi%2F10.1371%2Fjournal.pone.0112963) (Walker BJ, Abeel T, Shea T, Priest M, Abouelliel A, et al. (2014) Pilon: An Integrated Tool for Comprehensive Microbial Variant Detection and Genome Assembly Improvement. PLoS ONE 9(11): e112963. doi:10.1371/journal.pone.0112963).
 
 ### Input requirements
 Pilon requires an input genome in FASTA format and one or more BAM files containing sequencing reads aligned to the input genome.  The BAM files must be sorted in coordinate order and indexed. For Illumina data, these BAM files are usually produced by an aligner such as BWA (15) or Bowtie 2 (16).  Pilon can use three types of BAM files:
