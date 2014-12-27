@@ -1,4 +1,4 @@
-![Pilon](http://s3.amazonaws.com/pilon/pilon_chart_3d-V2.png)
+![Pilon](http://s3.amazonaws.com/pilon/pilon_chart_3d-V2-402.png)
 
 
 
