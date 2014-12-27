@@ -36,3 +36,26 @@ Variant Call Format 4.1 at the 1000 Genomes Project
 ### Changes
 
 ### Tracks
+
+
+If run with the "--tracks" argument, Pilon produces .bed and .wig files that may be viewed in IGV, GenomeView, and other applications that support these formats. The tracks produced by Pilon are as follows:
+
+Track Name	Filename	Description
+Pilon	pilonPilon.bed	Several classes of issue found by Pilon in a compact format
+Changes	pilonChanges.wig	Changes made by Pilon
+Unconfirmed	pilonUnconfirmed.wig	Non-zero in regions where the input genome was not confirmed
+Copy Number	pilonCopyNumber.wig	The copy number in the genome of the sequence at a given location
+Coverage	pilonCoverage.wig	The sequence coverage at a given position
+Bad Coverage	pilonBadCoverage.wig	The coverage of reads that do not map logically
+Delta Coverage	pilonDeltaCoverage.wig	A measure of local rate-of-change of valid coverage
+Dip Coverage	pilonDipCoverage.wig	A metric designed to identify local dips in coverage, often indicating a contiguity break
+Frag Coverage	pilonFragCoverage.wig	The fragment read coverage at a given position
+Physical Coverage	pilonPhysicalCoverage.wig	The physical coverage at a given position
+GC track	pilonGC.wig	The percent GC of sequence at a given location
+Pct Bad	pilonPctBad.wig	Percentage of invalid reads (usually bad pairing) compared to total depth
+Weighted Qual	pilonWeightedQual.wig	The weighted quality of reads at a given position
+Weighted MQ	pilonWeightedMq.wig	The weighted mapping quality of reads at given position
+Clipped Alignments	pilonClippedAlignments.wig	A count of how many soft-clipping events started at this locus
+The "SD" tracks express a metric as standard deviations from the mean of the metric across a given input fasta element.  The values are integers representing 0.1 sigma, i.e., a value of -21 means 2.1 standard deviations below the mean.
+
+Many of these tracks were primarily of use in developing Pilon's heuristics for making calls and identifying regions of possible misassembly; they may be removed in a future release.
