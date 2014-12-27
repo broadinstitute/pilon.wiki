@@ -119,7 +119,9 @@ Local reassemblies which result in a closed solution which confirms the input ge
 
 
 `Writing gi|395136682|gb|CP003248.1| VCF to pilon.vcf`
+
 `Writing gi|395136682|gb|CP003248.1| changes to pilon.changes`
+
 `Writing updated gi|395136682|gb|CP003248.1|pilon to pilon.fasta`
 
 Finally Pilon logs the output files it is creating as it writes them.
