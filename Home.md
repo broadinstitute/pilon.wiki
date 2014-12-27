@@ -12,7 +12,10 @@ Pilon requires as input a FASTA file of the genome along with one or more BAM fi
 * Gap filling
 * Identification of local misassemblies, including optional opening of new gaps
 
-Pilon then outputs a FASTA file containing an improved representation of the genome from the read data and an optional VCF file detailing variation seen between the read data and the input genome.  To aid manual inspection and improvement by an analyst, Pilon can optionally produce tracks that can be displayed in genome viewers such as IGV and GenomeView, and it reports other events (such as possible large collapsed repeat regions) in its standard output.
+Pilon then outputs a FASTA file containing an improved representation of the genome from the read data and an optional VCF file detailing variation seen between the read data and the input genome.  
+
+To aid manual inspection and improvement by an analyst, Pilon can optionally produce tracks that can be displayed in genome viewers such as IGV and GenomeView, and it reports other events (such as possible large collapsed repeat regions) in its standard output.
+
 Pilon documentation can be found at http://broadinstitute.org/software/pilon
 
 Binary and source releases can be found at https://github.com/broadinstitute/pilon/releases
