@@ -52,6 +52,7 @@ Pilon includes many computed values in the VCF `INFO` field; here is an example 
 `DP=38;TD=55;BQ=25;MQ=19;QD=2;BC=0,22,2,14;QP=0,72,1,27;PC=958;IC=0;DC=0;XC=0;AC=1;AF=0.27`
 
 | Example | Description |
+|---------|-------------|
 | DP=38 | Depth of valid reads in pileup (not invalid pair; not softclipped) |
 | TD=144 | Total Depth, including reads excluded from pileups |
 | BQ=25 | Mean base base quality in pileup |
@@ -66,7 +67,7 @@ Pilon includes many computed values in the VCF `INFO` field; here is an example 
 | AC=1 | Alternate allele count, as defined in VCF spec (0=reference call, 1=heterozygous/ambiguous, 2=alternate call) |
 | AF=0.27 | Fraction of evidence in support of alternate allele |
 
-For more information on the VCF file format, see
+For more information on the VCF file format specification, see
 [Variant Call Format version 4.1](http://samtools.github.io/hts-specs/VCFv4.1.pdf)
 
 ### Tracks
