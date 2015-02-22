@@ -4,7 +4,7 @@
 ### FASTA ("Improved" assembly)
 
 
-The pilon fasta file contains a version of the assembly in which errors are fixed as specified by the `--fix` option. Pilon renames the sequence headers by appending *_pilon* to each record name. The name of the file is `pilon.fasta` unless the user specified an `--output` parameter.
+The pilon fasta file contains a version of the assembly in which errors are fixed as specified by the `--fix` option. Pilon renames the sequence headers by appending *_pilon* to each fasta element name. The name of the file is `pilon.fasta` unless the user specified an `--output` parameter.
 
 
 ### Changes
@@ -36,11 +36,12 @@ Pilon variant output is stored in a file named `pilon.vcf` by default (if `--out
 
 Calls are classified by small number VCF FILTER tags:
 
-Filter Tag	Description
-PASS	A passing call, either reference confirmation or difference
-Amb	Ambiguous; significant evidence for more than one allele at this position. Meant for haploid genomes, this filter tag is suppressed by the --diploid argument
-LowCov	Valid read coverage less than the threshold controlled by the --mindepth argument
-Del	Provides pileup information for loci which were removed by a variation in another line; this gives a sense of what was going on at that locus if the larger variation were not called
+| Filter Tag | Description |
+|------------|-------------|
+| PASS | A passing call, either reference confirmation or difference |
+| Amb | Ambiguous; significant evidence for more than one allele at this position. Meant for haploid genomes, this filter tag is suppressed by the `--diploid` argument |
+| LowCov | Valid read coverage less than the threshold controlled by the `--mindepth` argument |
+| Del | Provides pileup information for loci which were removed by a variation in another line; this gives a sense of what was going on at that locus if the larger variation were not called |
  
 
 Block substitutions resulting from local reassembly of suspicious regions are represented by VCF Structural Variant records.  Pilon assigns SVTYPE=INS if the variant contains more bases than the reference region, otherwise SVTYPE=DEL.
