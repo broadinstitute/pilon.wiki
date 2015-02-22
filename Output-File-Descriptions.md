@@ -43,9 +43,6 @@ Calls are classified by small number VCF FILTER tags:
 | Amb | Ambiguous; significant evidence for more than one allele at this position. Meant for haploid genomes, this filter tag is suppressed by the `--diploid` argument, as it will result in a heterozygous call for a diploid genome |
 | LowCov | Valid read coverage less than the threshold controlled by the `--mindepth` argument |
 | Del | Provides pileup information for loci which were removed by a variation in another line; this gives a sense of the alignment evidence at that locus had the larger variation not been called |
- 
-
-Block substitutions resulting from local reassembly of suspicious regions are represented by VCF Structural Variant records.  Pilon assigns `SVTYPE=INS` if the variant contains more bases than the reference region, otherwise `SVTYPE=DEL`, even if the events are in the form of block substitutions (not pure insertions or deletions).
 
 Pilon includes many computed values in the VCF `INFO` field; here is an example along with a description of the values:
 
@@ -53,19 +50,25 @@ Pilon includes many computed values in the VCF `INFO` field; here is an example 
 
 | Example | Description |
 |---------|-------------|
-| DP=38 | Depth of valid reads in pileup (not invalid pair; not softclipped) |
+| DP=38 | Depth of valid reads in pileup (not invalid pair; not soft-clipped) |
 | TD=144 | Total Depth, including reads excluded from pileups |
 | BQ=25 | Mean base base quality in pileup |
 | MQ=19 | Mean mapping quality in pileup |
-| QD=2 | Quality by depth; meant to give a sense of how confident the base call is. Don't read too much into this number. |
+| QD=2 | Quality normalized to depth; meant to give a sense of how confident the base call is. |
 | BC=0,22,2,14 | Base count in pileups (order A,C,G,T) |
 | QP=0,72,1,27 | Percentage of weighted evidence for each base (order A,C,G,T) |
-| PC=958 | Physical coverage of valid pairs crossing this locus |
+| PC=958 | Physical coverage of valid reads or pairs spanning this locus |
 | IC=0 | Number of reads in pileup calling an insertion at this locus |
 | DC=0 | Number of reads in pileup calling a deletion at this locus |
 | XC=0 | Number of reads in pileup soft-clipped at this locus |
 | AC=1 | Alternate allele count, as defined in VCF spec (0=reference call, 1=heterozygous/ambiguous, 2=alternate call) |
 | AF=0.27 | Fraction of evidence in support of alternate allele |
+
+Block substitutions resulting from local reassembly of suspicious regions are represented by VCF Structural Variant records.  Pilon assigns `SVTYPE=INS` if the variant contains more bases than the reference region, otherwise `SVTYPE=DEL`, even if the events are in the form of block substitutions (not pure insertions or deletions). Example:
+
+`gi|395136682|gb|CP003248.1|	2133481	.	T	TGCCGTCACCTCGCAT	.	PASS	SVTYPE=INS;SVLEN=15;END=2133481	GT	1/1`
+
+If there are unknown (`N`) bases in the resulting event, the `INFO` tag `IMPRECISE` will be included. This can happen when Pilon partially assembles an event, such as a large insertion, but it cannot resolve the complete event by joining the two flanks. This will only happen if the `--fix +breaks` option is turned on, which is implied by the `--variant` option.
 
 For more information on the VCF file format specification, see
 [Variant Call Format version 4.1](http://samtools.github.io/hts-specs/VCFv4.1.pdf)
