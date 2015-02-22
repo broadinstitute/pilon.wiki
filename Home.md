@@ -25,6 +25,6 @@ Binary and source releases can be found at <https://github.com/broadinstitute/pi
 
 For announcements, questions, discussion, problem reports, etc., subscribe to the group [pilon-users@broadinstitute.org](https://groups.google.com/a/broadinstitute.org/forum/?hl=en&fromgroups#!forum/pilon-users)
 
-Pilon paper in PloS ONE: <http://www.plosone.org/article/info%3Adoi%2F10.1371%2Fjournal.pone.0112963>
+If you use Pilon for published work, please cite the Pilon paper in PloS ONE: <http://www.plosone.org/article/info%3Adoi%2F10.1371%2Fjournal.pone.0112963>
 
 **Citation:** Walker BJ, Abeel T, Shea T, Priest M, Abouelliel A, et al. (2014) Pilon: An Integrated Tool for Comprehensive Microbial Variant Detection and Genome Assembly Improvement. PLoS ONE 9(11): e112963. doi:10.1371/journal.pone.0112963
