@@ -16,7 +16,7 @@ Pilon then outputs a FASTA file containing an improved representation of the gen
 
 To aid manual inspection and improvement by an analyst, Pilon can optionally produce tracks that can be displayed in genome viewers such as IGV and GenomeView, and it reports other events (such as possible large collapsed repeat regions) in its standard output.
 
-Here is an outline of Pilon's documentation:
+Pilon's documentation:
 * [Requirements & Usage](https://github.com/broadinstitute/pilon/wiki/Requirements-&-Usage)
 * [Output File Descriptions](https://github.com/broadinstitute/pilon/wiki/Output-File-Descriptions)
 * [Standard output description](https://github.com/broadinstitute/pilon/wiki/Standard-Output)
