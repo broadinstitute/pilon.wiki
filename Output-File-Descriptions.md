@@ -1,16 +1,17 @@
 [this page is still under development/formatting!]
 
+Pilon produces a set of output files named `pilon.*` by default. If the user specified an `--output` prefix, the output files will be named `<output>.*`, where `<output>` is the specified prefix.
+
 
 ### FASTA ("Improved" assembly)
 
 
-The pilon fasta file contains a version of the assembly in which errors are fixed as specified by the `--fix` option. Pilon renames the sequence headers by appending *_pilon* to each fasta element name. The name of the file is `pilon.fasta` unless the user specified an `--output` parameter.
-
+Pilon will normally output a fasta file (`pilon.fasta` by default) which contains a version of the assembly in which errors are fixed as specified by the `--fix` option. Pilon renames the sequence headers by appending *_pilon* to each fasta element name. 
 
 ### Changes
 
 
-If run with the `--changes` argument, Pilon produces a file containing a space-delimited record of every change made in the assembly as instructed by the `--fix` option. This file will be called `pilon.changes` by default (if `--output` is specified, the file will be named `<output>.changes`). The format for the file is as follows:
+If run with the `--changes` argument, Pilon produces a file (`pilon.changes` by default) containing a space-delimited record of every change made in the assembly as instructed by the `--fix` option. The format for the file is as follows:
 
 `<Original Scaffold Coordinate> <New Scaffold Coordinate> <Original Sequence> <New Sequence>`
 
