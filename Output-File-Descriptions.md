@@ -35,6 +35,8 @@ In this case, pilon did not remove any sequence from at position *690754* in *sc
 
 Pilon variant output is stored in a file named `pilon.vcf` by default (if `--output` is specified, the file will be named `<output>.vcf`).
 
+#### Pileups
+
 Calls are classified by small number VCF FILTER tags:
 
 | Filter Tag | Description |
@@ -64,14 +66,25 @@ Pilon includes many computed values in the VCF `INFO` field; here is an example 
 | AC=1 | Alternate allele count, as defined in VCF spec (0=reference call, 1=heterozygous/ambiguous, 2=alternate call) |
 | AF=0.27 | Fraction of evidence in support of alternate allele |
 
-Block substitutions resulting from local reassembly of suspicious regions are represented by VCF Structural Variant records.  Pilon assigns `SVTYPE=INS` if the variant contains more bases than the reference region, otherwise `SVTYPE=DEL`, even if the events are in the form of block substitutions (not pure insertions or deletions). Example:
+#### Larger events
+Potentially larger events resulting from local reassembly of suspicious regions are represented by VCF Structural Variant records.  Pilon assigns `SVTYPE=INS` if the variant contains more bases than the reference region, otherwise `SVTYPE=DEL`, even if the events are in the form of block substitutions (not pure insertions or deletions). Example:
 
 `gi|395136682|gb|CP003248.1|	2133481	.	T	TGCCGTCACCTCGCAT	.	PASS	SVTYPE=INS;SVLEN=15;END=2133481	GT	1/1`
 
 If there are unknown (`N`) bases in the resulting event, the `INFO` tag `IMPRECISE` will be included. This can happen when Pilon partially assembles an event, such as a large insertion, but it cannot resolve the complete event by joining the two flanks. This will only happen if the `--fix +breaks` option is turned on, which is implied by the `--variant` option.
 
+#### Segmental duplications
+
+Pilon will use `SVTYPE=DUP` records to indicate possible large segmental duplications, meaning there is read evidence for more copies of this region than appear in the input genome. This feature should be considered experimental and advisory, and is not meant to give a definitive call of such events. Example:
+
+`gi|395136682|gb|CP003248.1|	3494060	.	T	<DUP>	.	PASS	SVTYPE=DUP;SVLEN=218228;END=3712288;IMPRECISE	GT	./.`
+
+
+#### VCF Spec
+
 For more information on the VCF file format specification, see
 [Variant Call Format version 4.1](http://samtools.github.io/hts-specs/VCFv4.1.pdf)
+
 
 
 ### Tracks
