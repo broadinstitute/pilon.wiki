@@ -10,7 +10,7 @@ The pilon fasta file contains a version of the assembly in which errors are fixe
 ### Changes
 
 
-If run with the `--changes` argument, Pilon produces a file containing a space-delimited record of every change made in the assembly as instructed by the `--fix` option. The format for the file is as follows:
+If run with the `--changes` argument, Pilon produces a file containing a space-delimited record of every change made in the assembly as instructed by the `--fix` option. This file will be called `pilon.changes` by default (if `--output` is specified, the file will be named `<output>.changes`). The format for the file is as follows:
 
 `<Original Scaffold Coordinate> <New Scaffold Coordinate> <Original Sequence> <New Sequence>`
 
