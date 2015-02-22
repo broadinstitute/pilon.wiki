@@ -4,7 +4,7 @@
 ### FASTA ("Improved" assembly)
 
 
-The pilon fasta file contains a version of the assembly in which errors are fixed as specified by the --fix option. Pilon renames the sequence headers by appending "_pilon" to each record name. The name of the file is 'pilon.fasta' unless the user specified an --output parameter.
+The pilon fasta file contains a version of the assembly in which errors are fixed as specified by the `--fix` option. Pilon renames the sequence headers by appending *_pilon* to each record name. The name of the file is `pilon.fasta` unless the user specified an `--output` parameter.
 
 
 ### Changes
