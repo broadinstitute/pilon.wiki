@@ -12,19 +12,20 @@ The pilon fasta file contains a version of the assembly in which errors are fixe
 
 If run with the `--changes` argument, Pilon produces a file containing a space-delimited record of every change made in the assembly as instructed by the `--fix` option. The format for the file is as follows:
 
-*[Original Scaffold Coordinate] [New Scaffold Coordinate] [Original Sequence] [New Sequence]*
+`<Original Scaffold Coordinate> <New Scaffold Coordinate> <Original Sequence> <New Sequence>`
 
-These headers are further described in the table below
+These headers are further described in the table below:
 
 | Header | Description | Example |
 |--------|-------------|---------|
 | Original Scaffold Coordinate | The coordinate of sequence in the original fasta that was flagged by pilon for a change | scaffold00003:690754 |
 | New Scaffold Coordinate | The coordinate of the changed sequence in the pilon fasta file | scaffold00003_pilon:690809-690853 |
-| Original Sequence | The sequence in the original fasta file that was flagged by pilon for a change | . | (pilon uses a period to indicate that no sequence was removed) |
+| Original Sequence | The sequence in the original fasta file that was flagged by pilon for a change | . |
 | New Sequence | The sequence in the pilon fasta file that was inserted or deleted by pilon to fix the assembly | GGCCAGTCCACAACAAGGCAAACATACCAACGCCCACGGCTATCT |
 
-Using the examples in the table above, a pilon change file record would appear as follows:
-scaffold00003:690754 scaffold00003_pilon:690809-690853 . GGCCAGTCCACAACAAGGCAAACATACCAACGCCCACGGCTATCT
+A period (`.`) will be used to represent blank fields for original or new sequence. Using the examples in the table above, a pilon change file record would appear as follows:
+
+`scaffold00003:690754 scaffold00003_pilon:690809-690853 . GGCCAGTCCACAACAAGGCAAACATACCAACGCCCACGGCTATCT`
 
 In this case, pilon did not remove any sequence from the position 690754 in scaffold 3 of the original assembly, but instead inserted 45 bases and wrote the output to the pilon fasta file at position 690809-690853 in scaffold00003.
 
