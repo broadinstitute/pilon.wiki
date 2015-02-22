@@ -39,9 +39,9 @@ Calls are classified by small number VCF FILTER tags:
 | Filter Tag | Description |
 |------------|-------------|
 | PASS | A passing call, either reference confirmation or difference |
-| Amb | Ambiguous; significant evidence for more than one allele at this position. Meant for haploid genomes, this filter tag is suppressed by the `--diploid` argument |
+| Amb | Ambiguous; significant evidence for more than one allele at this position. Meant for haploid genomes, this filter tag is suppressed by the `--diploid` argument, as it will result in a heterozygous call for a diploid genome |
 | LowCov | Valid read coverage less than the threshold controlled by the `--mindepth` argument |
-| Del | Provides pileup information for loci which were removed by a variation in another line; this gives a sense of what was going on at that locus if the larger variation were not called |
+| Del | Provides pileup information for loci which were removed by a variation in another line; this gives a sense of the alignment evidence at that locus had the larger variation not been called |
  
 
 Block substitutions resulting from local reassembly of suspicious regions are represented by VCF Structural Variant records.  Pilon assigns SVTYPE=INS if the variant contains more bases than the reference region, otherwise SVTYPE=DEL.
