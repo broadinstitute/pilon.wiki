@@ -16,12 +16,15 @@ Pilon then outputs a FASTA file containing an improved representation of the gen
 
 To aid manual inspection and improvement by an analyst, Pilon can optionally produce tracks that can be displayed in genome viewers such as IGV and GenomeView, and it reports other events (such as possible large collapsed repeat regions) in its standard output.
 
-Pilon documentation can be found at http://broadinstitute.org/software/pilon
+Here is an outline of Pilon's documentation:
+* [Requirements & Usage](https://github.com/broadinstitute/pilon/wiki/Requirements-&-Usage)
+* [Output File Descriptions](https://github.com/broadinstitute/pilon/wiki/Output-File-Descriptions)
+* [Methods of Operation](https://github.com/broadinstitute/pilon/wiki/Methods-of-Operation)
 
-Binary and source releases can be found at https://github.com/broadinstitute/pilon/releases
+Binary and source releases can be found at <https://github.com/broadinstitute/pilon/releases>
 
 For announcements, questions, discussion, problem reports, etc., subscribe to [pilon-users@broadinstitute.org](https://groups.google.com/a/broadinstitute.org/forum/?hl=en&fromgroups#!forum/pilon-users)
 
-[Pilon paper in PloS ONE](http://www.plosone.org/article/info%3Adoi%2F10.1371%2Fjournal.pone.0112963)
+Pilon paper in PloS ONE: <http://www.plosone.org/article/info%3Adoi%2F10.1371%2Fjournal.pone.0112963>
 
 **Citation:** Walker BJ, Abeel T, Shea T, Priest M, Abouelliel A, et al. (2014) Pilon: An Integrated Tool for Comprehensive Microbial Variant Detection and Genome Assembly Improvement. PLoS ONE 9(11): e112963. doi:10.1371/journal.pone.0112963
