@@ -1,5 +1,7 @@
 ![Pilon](http://s3.amazonaws.com/pilon/pilon_logo.png)
 
+### Overview
+
 Pilon is a software tool which can be used to:
 * Automatically improve draft assemblies
 * Find variation among strains, including large event detection
@@ -16,15 +18,34 @@ Pilon then outputs a FASTA file containing an improved representation of the gen
 
 To aid manual inspection and improvement by an analyst, Pilon can optionally produce tracks that can be displayed in genome viewers such as IGV and GenomeView, and it reports other events (such as possible large collapsed repeat regions) in its standard output.
 
+### Documentation
+
 Pilon's documentation:
 * [Requirements & Usage](https://github.com/broadinstitute/pilon/wiki/Requirements-&-Usage)
 * [Output File Descriptions](https://github.com/broadinstitute/pilon/wiki/Output-File-Descriptions)
 * [Standard output description](https://github.com/broadinstitute/pilon/wiki/Standard-Output)
 * [Methods of Operation](https://github.com/broadinstitute/pilon/wiki/Methods-of-Operation)
 
+### License & Distribution
+
 Binary and source releases can be found at <https://github.com/broadinstitute/pilon/releases>
 
+Pilon is free software: you can redistribute it and/or modify it 
+under the terms of the GNU General Public License version 2
+as published by the Free Software Foundation. See <http://www.gnu.org/licenses/>.
+
+Pilon is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+Pilon source and documentation are Copyright 2012-2014 Broad Institute.
+
+### Mailing List
+
 For announcements, questions, discussion, problem reports, etc., subscribe to the group [pilon-users@broadinstitute.org](https://groups.google.com/a/broadinstitute.org/forum/?hl=en&fromgroups#!forum/pilon-users). If you don't have a google account, you can subscribe by sending mail to [pilon-users+subscribe@broadinstitute.org](mailto:pilon-users+subscribe@broadinstitute.org).
+
+### Citation
 
 If you use Pilon for published work, please cite the Pilon paper in PloS ONE: <http://www.plosone.org/article/info%3Adoi%2F10.1371%2Fjournal.pone.0112963>
 
