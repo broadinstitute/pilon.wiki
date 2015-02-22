@@ -27,7 +27,7 @@ A period (`.`) will be used to represent blank fields for original or new sequen
 
 `scaffold00003:690754 scaffold00003_pilon:690809-690853 . GGCCAGTCCACAACAAGGCAAACATACCAACGCCCACGGCTATCT`
 
-In this case, pilon did not remove any sequence from the position 690754 in scaffold 3 of the original assembly, but instead inserted 45 bases and wrote the output to the pilon fasta file at position 690809-690853 in scaffold00003.
+In this case, pilon did not remove any sequence from at position *690754* in *scaffold00003* of the original assembly, but inserted 45 bases and wrote the output to the pilon fasta file at coordinates *690809-690853* in *scaffold00003_pilon*.
 
 
 ### VCF
