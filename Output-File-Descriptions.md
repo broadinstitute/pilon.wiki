@@ -1,6 +1,6 @@
 [this page is still under development/formatting!]
 
-Pilon produces a set of output files named `pilon.*` by default. If the user specified an `--output` prefix, the output files will be named `<output>.*`, where `<output>` is the specified prefix.
+Pilon produces a set of output files named `pilon.*` by default. If the user specified an `--output <prefix>` argument, the output files will be named `<prefix>.*`.
 
 
 ### FASTA ("Improved" assembly)
