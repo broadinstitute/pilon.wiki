@@ -19,6 +19,7 @@ To aid manual inspection and improvement by an analyst, Pilon can optionally pro
 Here is an outline of Pilon's documentation:
 * [Requirements & Usage](https://github.com/broadinstitute/pilon/wiki/Requirements-&-Usage)
 * [Output File Descriptions](https://github.com/broadinstitute/pilon/wiki/Output-File-Descriptions)
+* [Standard output description](https://github.com/broadinstitute/pilon/wiki/Standard-Output)
 * [Methods of Operation](https://github.com/broadinstitute/pilon/wiki/Methods-of-Operation)
 
 Binary and source releases can be found at <https://github.com/broadinstitute/pilon/releases>
