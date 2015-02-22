@@ -98,3 +98,38 @@ Pilon is distributed as a single jar file. Requirements to run it include:
               and assemble larger insertions, especially of repeat content.  However, doing so
               sometimes consumes considerable memory.
 `
+
+
+Input to Pilon consists of the input genome in FASTA format along with one or more BAM files of reads aligned to the input genome.
+
+3.0.1: INPUT GENOME (FASTA)
+
+Pilon requires a FASTA of the input genome, either a draft assembly or a reference to be used for variant calling.  If the input is an assembly to be improved, each scaffold should be a FASTA element, with at least 10 consecutive Ns representing gaps between contigs within the scaffold.
+
+Input FASTA sequences should conform to the FASTA Sequence Format.
+
+3.0.2: ALIGNED READ FILES (BAMS)
+
+Pilon also requires one or more BAM files of reads aligned to the input genome.  These BAMs are specific by three command line arguments which specify the type of the input library:
+
+--frags <frags.bam>
+for unpaired sequencing reads.for paired-end sequencing of DNA fragments, such as Illumina paired reads of fragment size <1000bp.
+
+--jumps <jumps.bam>
+for paired sequencing data of larger insert size, such as Illumina mate pair libraries, typically of insert size >1000bp.
+
+--unpaired <unpaired.bam>
+for unpaired sequencing reads.
+
+Pilon makes considerable use of pairing information, so it is far preferred to have paired data.  For all paired BAMs, Pilon assumes that the pairs are in Forward-Reverse (FR) orientation, and the aligner is able to set the “proper pair” flag correctly based on the separation and orientation of the reads in the pair. Note that standard Illumina paired jumping libraries are sequenced in RF orientation. This means that the reads will need to be flipped prior to alignment.
+Pilon development was done primarily using BAM files produced by the aligners BWA 0.5.9 (using sampe for paired alignment) and Bowtie 2.
+BAM files are the binary form of Sequence Alignment Map (SAM) files. The format is described in the PDF file linked below:
+
+SAM/BAM Format Specifications
+
+Note: You may get the following message if your BAM index file is missing or older than the BAM file itself:
+
+WARNING: BAM index file "path/to/bai_file" is older than BAM "/path/to/bam_file".
+To resolve this issue run:
+
+samtools index /path/to_bam_file
