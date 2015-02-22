@@ -1,14 +1,13 @@
-[this page is still under development/formatting!]
 
 Pilon produces a set of output files named `pilon.*` by default. If the user specified an `--output <prefix>` argument, the output files will be named `<prefix>.*`.
 
 
-### FASTA ("Improved" assembly)
+## FASTA ("Improved" assembly)
 
 
 Pilon will normally output a fasta file (`pilon.fasta` by default) which contains a version of the assembly in which errors are fixed as specified by the `--fix` option. Pilon renames the sequence headers by appending *_pilon* to each fasta element name. 
 
-### Changes
+## Changes
 
 
 If run with the `--changes` argument, Pilon produces a file (`pilon.changes` by default) containing a space-delimited record of every change made in the assembly as instructed by the `--fix` option. The format for the file is as follows:
@@ -31,7 +30,7 @@ A period (`.`) will be used to represent blank fields for original or new sequen
 In this case, pilon did not remove any sequence from at position *690754* in *scaffold00003* of the original assembly, but inserted 45 bases and wrote the output to the pilon fasta file at coordinates *690809-690853* in *scaffold00003_pilon*.
 
 
-### VCF
+## VCF
 
 Pilon variant output is stored in a file named `pilon.vcf` by default (if `--output` is specified, the file will be named `<output>.vcf`).
 
@@ -87,7 +86,7 @@ For more information on the VCF file format specification, see
 
 
 
-### Tracks
+## Tracks
 
 If run with the `--tracks` argument, Pilon produces `.bed` and `.wig` files that may be viewed in genome browsers such as IGV, GenomeView, and other applications that support these formats. The tracks produced by Pilon are as follows:
 
