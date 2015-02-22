@@ -24,7 +24,7 @@ Pilon's documentation:
 
 Binary and source releases can be found at <https://github.com/broadinstitute/pilon/releases>
 
-For announcements, questions, discussion, problem reports, etc., subscribe to the group [pilon-users@broadinstitute.org](https://groups.google.com/a/broadinstitute.org/forum/?hl=en&fromgroups#!forum/pilon-users)
+For announcements, questions, discussion, problem reports, etc., subscribe to the group [pilon-users@broadinstitute.org](https://groups.google.com/a/broadinstitute.org/forum/?hl=en&fromgroups#!forum/pilon-users). If you don't have a google account, you can subscribe by sending mail to [pilon-users+subscribe@broadinstitute.org](mailto:pilon-users+subscribe@broadinstitute.org).
 
 If you use Pilon for published work, please cite the Pilon paper in PloS ONE: <http://www.plosone.org/article/info%3Adoi%2F10.1371%2Fjournal.pone.0112963>
 
