@@ -1,3 +1,6 @@
+![Pilon](http://s3.amazonaws.com/pilon/pilon_chart_3d-V2-402.png)
+
+
 ### Requirements
 
 Pilon is distributed as a single jar file. Requirements to run it include:
