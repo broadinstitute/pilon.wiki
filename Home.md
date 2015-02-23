@@ -31,8 +31,8 @@ Pilon's documentation:
 Binary and source releases can be found at <https://github.com/broadinstitute/pilon/releases>
 
 Pilon is free software: you can redistribute it and/or modify it 
-under the terms of the GNU General Public License version 2
-as published by the Free Software Foundation. See <http://www.gnu.org/licenses/>.
+under the terms of the [GNU General Public LIcense version 2](http://www.gnu.org/licenses/gpl-2.0.html)
+as published by the Free Software Foundation.
 
 Pilon is distributed in the hope that it will be useful,
 but WITHOUT ANY WARRANTY; without even the implied warranty of
