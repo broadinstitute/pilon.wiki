@@ -92,6 +92,8 @@ Pilon is distributed as a single jar file. Requirements to run it include:
               is 10% of mean coverage or 5, whichever is greater).
            --mingap
               Minimum size for unclosed gaps (default 10)
+           --minmq
+              Minimum alignment mapping quality for a read to count in pileups (default 0)
            --minqual
               Minimum base quality to consider for pileups (default 0)
            --nostrays
