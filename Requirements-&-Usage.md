@@ -11,7 +11,7 @@ Pilon is distributed as a single jar file. Requirements to run it include:
 ### Usage
   
 
-           java -XmX16G -jar pilon.jar --genome genome.fasta [--frags frags.bam] [--jumps jumps.bam] [--unpaired unpaired.bam] [...other options...]
+           java -Xmx16G -jar pilon.jar --genome genome.fasta [--frags frags.bam] [--jumps jumps.bam] [--unpaired unpaired.bam] [...other options...]
 
            --help for option details 
 
