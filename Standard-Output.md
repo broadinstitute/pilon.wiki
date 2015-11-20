@@ -26,6 +26,7 @@ Pilon then logs the inputs genome being used and the types of fixes Pilon will a
     C1A4BACXX.2.Solexa-126846.aligned.bam: 4572660 reads, 0 filtered, 3380490 mapped, 2507108 proper, 662146 stray, FR 100% 2500+/-1225, max 6175
     D1CLVACXX.1.Solexa-125092.aligned.bam: 9219486 reads, 1170850 filtered, 6693087 mapped, 5251563 proper, 1329064 stray, FR 100% 227+/-71, max 439
 
+Pilon does an initial scan of the input BAM files to generate some statistics, such as the read pair orientation and the mean and standard deviation of the insert sizes.
 Unless the "--nostrays" option is used, Pilon will begin by building a map of "stray" read pairs, which are read pairs for which both reads align but are not marked as "proper pairs" in the BAM.  These could be pairs with alignments of incorrect orientation or the wrong separation to be considered valid.  This map is used to find additional reads during the local reassembly process. The stray map can consume quite a bit of memory, so "--nostrays" may be appropriate for large genomes (though it will make gaps filling, etc., less effective).
 
     Processing gi|395136682|gb|CP003248.1|:1-4411708
