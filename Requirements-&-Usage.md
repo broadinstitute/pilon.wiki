@@ -11,11 +11,6 @@ Pilon is distributed as a single jar file. Requirements to run it include:
 ### Usage
   
 
-           java -Xmx16G -jar pilon.jar --genome genome.fasta [--frags frags.bam] [--jumps jumps.bam] [--unpaired unpaired.bam] [...other options...]
-
-           --help for option details 
-
-
          INPUTS:
            --genome genome.fasta
               The input genome we are trying to improve, which must be the reference used
@@ -36,9 +31,12 @@ Pilon is distributed as a single jar file. Requirements to run it include:
               If specified, a file listing changes in the <output>.fasta will be generated.
            --vcf
               If specified, a vcf file will be generated
+           --vcfqe
+               If specified, the VCF will contain a QE (quality-weighted evidence) field rather
+               than the default QP (quality-weighted percentage of evidence) field.
            --tracks
-              This options will cause many track files (*.bed, *.wig) suitable for viewing in
-              IGV to be written.
+               This options will cause many track files (*.bed, *.wig) suitable for viewing in
+               a genome browser to be written.
          CONTROL:
            --variant
               Sets up heuristics for variant calling, as opposed to assembly improvement;
@@ -59,21 +57,27 @@ Pilon is distributed as a single jar file. Requirements to run it include:
                 "amb": fix ambiguous bases in fasta output (to most likely alternative).
                 "breaks": allow local reassembly to open new gaps (with "local").
                 "novel": assemble novel sequence from unaligned non-jump reads.
+           --dumpreads
+              Dump reads for local re-assemblies.
            --duplicates
               Use reads marked as duplicates in the input BAMs (ignored by default).
            --nonpf
               Use reads which failed sequencer quality filtering (ignored by default).
            --targets targetlist
               Only process the specified target(s).  Targets are comma-separated, and each target
-              is a fasta element name optionally followed by a base range.  
+              is a fasta element name optionally followed by a base range.
               Example: "scaffold00001,scaffold00002:10000-20000" would result in processing all of
               scaffold00001 and coordinates 10000-20000 of scaffold00002.
+              If "targetlist" is the name of a file, each line will be treated as a target
+              specification.
            --threads
               Degree of parallelism to use for certain processing (default 1). Experimental.
            --verbose
               More verbose output.
            --debug
               Debugging output (implies verbose).
+           --version
+              Print version string and exit.
          HEURISTICS:
            --defaultqual qual
               Assumes bases are of this quality if quals are no present in input BAMs (default 15).
@@ -102,7 +106,6 @@ Pilon is distributed as a single jar file. Requirements to run it include:
               inconsistent orientation or separation. Identifying stray pairs can help fill gaps
               and assemble larger insertions, especially of repeat content.  However, doing so
               sometimes consumes considerable memory.
-`
 
 
 Input to Pilon consists of the input genome in FASTA format along with one or more BAM files of reads aligned to the input genome.
