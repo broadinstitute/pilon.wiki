@@ -2,13 +2,12 @@
 
 ### Pilon Log Documentation
 
-`Pilon version 1.14 Sat Oct 31 14:30:00 2015 -0400`
+    Pilon version 1.14 Sat Oct 31 14:30:00 2015 -0400
 
 Pilon starts out by printing a version string, which for a normal release is something simple like "version 1.5". However, development/test versions have a more complex version number like above, which means this was built from the 8th commit after version 1.4, with the commit id 468b804.  See "man git-describe" for details. The timestamp is the commit time.
 
-`Genome: genome.fasta`
-
-`Fixing bases, gaps, local, breaks`
+    Genome: genome.fasta
+    Fixing bases, gaps, local, breaks
 
 Pilon then logs the inputs genome being used and the types of fixes Pilon will attempt; "pilon --help" gives a pretty good description:
   "bases": try to fix individual bases and small indels;
