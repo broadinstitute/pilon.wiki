@@ -1,5 +1,3 @@
-[should be updated for more recent version!]
-
 ### Pilon Log Documentation
 
     Pilon version 1.14 Sat Oct 31 14:30:00 2015 -0400
