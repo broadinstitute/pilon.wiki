@@ -28,21 +28,18 @@ Pilon then logs the inputs genome being used and the types of fixes Pilon will a
 
 Unless the "--nostrays" option is used, Pilon will begin by building a map of "stray" read pairs, which are read pairs for which both reads align but are not marked as "proper pairs" in the BAM.  These could be pairs with alignments of incorrect orientation or the wrong separation to be considered valid.  This map is used to find additional reads during the local reassembly process. The stray map can consume quite a bit of memory, so "--nostrays" may be appropriate for large genomes (though it will make gaps filling, etc., less effective).
 
-`Processing gi|395136682|gb|CP003248.1|:1-4411708`
+    Processing gi|395136682|gb|CP003248.1|:1-4411708
 
 As Pilon begins to process each region of the genome, it will print the coordinates of the region.  For smaller genomes, this is normally a whole FASTA element in the input genome (scaffold, reference chromosome or plasmid).  However, FASTA elements larger than 10Mb will be broken into chunks of <10Mb to be processed.
 
-`jumps C1A4BACXX.3.Solexa-126846.aligned.bam Reads: 3682704, Coverage: 42, Insert Size: 2500+/-1224`
+    jumps C1A4BACXX.3.Solexa-126846.aligned.bam: coverage 42
+    jumps C1A4BACXX.2.Solexa-126846.aligned.bam: coverage 41
+    frags D1CLVACXX.1.Solexa-125092.aligned.bam: coverage 96
+    Total Reads: 14142168, Coverage: 179, minDepth: 18
+  
+Pilon then processes all the reads aligned to the region being processed, BAM by BAM, and builds pileups from them.  During the process, it computes the coverage of "valid" reads, which are either aligned unpaired reads, or reads from aligned "proper pairs". The reported coverage is often considerably lower than the raw input coverage. In the TB example here, there are 100x of raw coverage in each jump BAM, and 200x in the frag BAM.  Pilon also computes the mean insert size and standard deviation of the paried BAMs from the valid pairs (e.g., 226 mean, 71 standard deviation for the frags above) . The last line is the total valid coverage, along with the computed minimum depth used to call bases in the pileups (the default cutoff is 10% of the mean depth; see --mindepth in the help string).
 
-`jumps C1A4BACXX.2.Solexa-126846.aligned.bam Reads: 3621690, Coverage: 41, Insert Size: 2500+/-1225`
-
-`frags D1CLVACXX.1.Solexa-125092.aligned.bam Reads: 7306616, Coverage: 102, Insert Size: 226+/-71`
-
-`Total Reads: 14611010, Coverage: 185, minDepth: 19`
-
-Pilon then processes all the reads aligned to the region being processed, BAM by BAM, and builds pileups from them.  During the process, it computes the coverage of "valid" reads, which are either aligned unpaired reads, or reads from aligned "proper pairs". The reported coverage is often considerably lower than the raw input coveragel in the TB example here, there are 100x of raw coverage in each jump BAM, and 200x in the frag BAM.  Pilon also computes the mean insert size and standard deviation of the paried BAMs from the valid pairs (e.g., 226 mean, 71 standard deviation for the frags above) . The last line is the total valid coverage, along with the computed minimum depth used to call bases in the pileups (the default cutoff is 10% of the mean depth; see --mindepth in the help string).
-
-`Confirmed 4390463 of 4411708 bases (99.52%)`
+    Confirmed 4390463 of 4411708 bases (99.52%)
 
 Starting with Pilon v1.4, it prints out the number and percentage of bases for which the input genome (refrence or starting assembly) is confirmed. If the input genome contains gaps (Ns), those bases are not counted as part of the total.  Unconfirmed may be base changes or not callable due to low coverage.
 
