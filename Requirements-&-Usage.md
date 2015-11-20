@@ -10,6 +10,10 @@ Pilon is distributed as a single jar file. Requirements to run it include:
 
 ### Usage
   
+    Usage: pilon --genome genome.fasta [--frags frags.bam] [--jumps jumps.bam] [--unpaired unpaired.bam]
+                 [...other options...]
+           pilon --help for option details 
+
 
          INPUTS:
            --genome genome.fasta
