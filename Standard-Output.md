@@ -2,13 +2,13 @@
 
 ### Pilon Log Documentation
 
-`Pilon version 1.4-8-g468b804 Sat Oct 5 20:08:42 2013 -0400`
+`Pilon version 1.14 Sat Oct 31 14:30:00 2015 -0400`
 
 Pilon starts out by printing a version string, which for a normal release is something simple like "version 1.5". However, development/test versions have a more complex version number like above, which means this was built from the 8th commit after version 1.4, with the commit id 468b804.  See "man git-describe" for details. The timestamp is the commit time.
 
 `Genome: genome.fasta`
 
-`Fixing breaks, bases, gaps, local, amb`
+`Fixing bases, gaps, local, breaks`
 
 Pilon then logs the inputs genome being used and the types of fixes Pilon will attempt; "pilon --help" gives a pretty good description:
   "bases": try to fix individual bases and small indels;
@@ -21,7 +21,11 @@ Pilon then logs the inputs genome being used and the types of fixes Pilon will a
   "breaks": allow local reassembly to open new gaps (with "local").
   "novel": assemble novel sequence from unaligned non-jump reads.
 
-`Mapping stray pairs in D1CLVACXX.1.Solexa-125092.aligned.bam...682892 found`
+    Input genome size: 4411708
+    Scanning BAMs
+    C1A4BACXX.3.Solexa-126846.aligned.bam: 4651320 reads, 0 filtered, 3432664 mapped, 2551837 proper, 662674 stray, FR 100% 2500+/-1224, max 6172
+    C1A4BACXX.2.Solexa-126846.aligned.bam: 4572660 reads, 0 filtered, 3380490 mapped, 2507108 proper, 662146 stray, FR 100% 2500+/-1225, max 6175
+    D1CLVACXX.1.Solexa-125092.aligned.bam: 9219486 reads, 1170850 filtered, 6693087 mapped, 5251563 proper, 1329064 stray, FR 100% 227+/-71, max 439
 
 Unless the "--nostrays" option is used, Pilon will begin by building a map of "stray" read pairs, which are read pairs for which both reads align but are not marked as "proper pairs" in the BAM.  These could be pairs with alignments of incorrect orientation or the wrong separation to be considered valid.  This map is used to find additional reads during the local reassembly process. The stray map can consume quite a bit of memory, so "--nostrays" may be appropriate for large genomes (though it will make gaps filling, etc., less effective).
 
