@@ -133,7 +133,7 @@ for paired sequencing data of larger insert size, such as Illumina mate pair lib
 --unpaired <unpaired.bam>
 for unpaired sequencing reads.
 
-Pilon makes considerable use of pairing information, so it is far preferred to have paired data.  Prior to Pilon version 1.11, Pilon assumes that the pairs are in Forward-Reverse (FR) orientation in the BAM files, and the aligner is able to set the “proper pair” flag correctly based on the separation and orientation of the reads in the pair. Note that standard Illumina paired jumping libraries are sequenced in RF orientation. This means that the reads will need to be flipped prior to alignment. With version 1.11 and later, Pilon will determine the orientation of the mate pairs automatically, so flipping jumps to FR prior to alignment is not necessary.
+Pilon makes considerable use of pairing information, so it is far preferred to have paired date, and Pilon assumes the aligner is able to set the “proper pair” flag correctly based on the separation and orientation of the reads in the pair.  Prior to Pilon version 1.11, Pilon also assumed that the pairs are in Forward-Reverse (FR) orientation in the BAM files. Note that standard Illumina paired jumping libraries are sequenced in RF orientation. This means that for those versions of Pilon, the reads will need to be flipped prior to alignment. With version 1.11 and later, Pilon will determine the orientation of the mate pairs automatically, so flipping jumps to FR prior to alignment is not necessary.
 
 Pilon development was done primarily using BAM files produced by the aligners BWA 0.5.9 (using sampe for paired alignment) and Bowtie 2.
 BAM files are the binary form of Sequence Alignment Map (SAM) files. The format is described in the PDF file linked below:
