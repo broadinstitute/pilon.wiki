@@ -8,8 +8,8 @@ The following description of Pilon's methods of operation is an excerpt from
 
 ### Input requirements
 Pilon requires an input genome in FASTA format and one or more BAM files containing sequencing reads aligned to the input genome.  The BAM files must be sorted in coordinate order and indexed. For Illumina data, these BAM files are usually produced by an aligner such as BWA (15) or Bowtie 2 (16).  Pilon can use three types of BAM files:
-* Fragments: paired read data of short insert size, typically <1 Kbp.  Reads should be in forward-reverse (FR) orientation;
-* Jumps: paired read data of longer insert size, typically >1 Kbp.  Reads should be in forward-reverse (FR) orientation. Standard Illumina mate-pair libraries are sequenced in reverse-forward (RF) orientation, so they will need to be reversed in the BAM file.
+* Fragments: paired read data of short insert size, typically <1 Kbp;
+* Jumps: paired read data of longer insert size, typically >1 Kbp;
 * Unpaired: unpaired sequencing read data.
 
 To use Pilon with default arguments, read length should be 75 bases or longer and total sequence coverage should be 50x or greater, though deeper total coverage of >100x is beneficial. Pilon can also make use of longer reads, such as those from Sanger capillary sequencing, or circular-consensus or error-corrected reads from Pacific Biosciences  (PacBio) sequencing. However, Pilon is not currently tuned to the error model of raw PacBio reads, and their use may introduce false corrections.
