@@ -123,9 +123,11 @@ Input FASTA sequences should conform to the FASTA Sequence Format.
 3.0.2: ALIGNED READ FILES (BAMS)
 
 Pilon also requires one or more BAM files of reads aligned to the input genome.  These BAMs are specific by three command line arguments which specify the type of the input library:
+Pilon can use three types of BAM files:
+
 
 --frags <frags.bam>
-for unpaired sequencing reads.for paired-end sequencing of DNA fragments, such as Illumina paired reads of fragment size <1000bp.
+for paired-end sequencing of DNA fragments, such as Illumina paired reads of fragment size <1000bp.
 
 --jumps <jumps.bam>
 for paired sequencing data of larger insert size, such as Illumina mate pair libraries, typically of insert size >1000bp.
