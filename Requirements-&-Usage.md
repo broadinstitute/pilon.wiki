@@ -9,6 +9,13 @@ Pilon is distributed as a single jar file. Requirements to run it include:
 * 8GB or more memory to allocate to the JVM. The amount of memory required depends on the genome, the read data, and how many fixes Pilon needs to make.  Generally, bacterial genomes with ~200x of Illumina coverage will require at least 8GB, though 16GB is recommended.
 
 ### Usage
+
+Pilon is run in a Java Virtual Machine (JVM). A command line invocation is usually of the form:
+
+    java -Xmx16G -jar <pilon.jar> <pilon command line options...>
+
+The various command line options are described here, which is also the output from the `--help` argument. 
+
   
     Usage: pilon --genome genome.fasta [--frags frags.bam] [--jumps jumps.bam] [--unpaired unpaired.bam]
                  [...other options...]
