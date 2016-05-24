@@ -10,11 +10,9 @@ Pilon is distributed as a single jar file. Requirements to run it include:
 
 ### Usage
 
-Pilon is run in a Java Virtual Machine (JVM). A command line invocation is usually of the form:
 
-    java -Xmx16G -jar <pilon.jar> <pilon command line options...>
 
-The various command line options are described below, which is also the output from the `--help` argument. The `pilon` command below is shorthand for the JVM invocation (e.g., `java -Xmx16G -jar <pilon.jar>` to allocate 16GB).
+Pilon's command line options are described below, which is also the output from the `--help` argument. The `pilon` command below is shorthand for the Java Virtual Machine (JVM) invocation, which is usually something like `java -Xmx16G -jar <pilon.jar>` to allocate 16GB to the JVM.
 
   
     Usage: pilon --genome genome.fasta [--frags frags.bam] [--jumps jumps.bam] [--unpaired unpaired.bam]
