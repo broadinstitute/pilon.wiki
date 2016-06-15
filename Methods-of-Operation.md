@@ -1,18 +1,16 @@
+## Methods of Operation
 
 
+The following description of Pilon's methods of operation is an excerpt from a [Pilon paper in PloS ONE](http://www.plosone.org/article/info%3Adoi%2F10.1371%2Fjournal.pone.0112963) (Bruce J. Walker, Thomas Abeel, Terrance Shea, Margaret Priest, Amr Abouelliel, Sharadha Sakthikumar, Christina A. Cuomo, Qiandong Zeng, Jennifer Wortman, Sarah K. Young, Ashlee M. Earl (2014) Pilon: An Integrated Tool for Comprehensive Microbial Variant Detection and Genome Assembly Improvement. PLoS ONE 9(11): e112963. doi:10.1371/journal.pone.0112963), revised to reflect changes incorporated in more recent versions of Pilon.
 
-
-
-The following description of Pilon's methods of operation is an excerpt from 
-[a Pilon paper published in PloS ONE](http://www.plosone.org/article/info%3Adoi%2F10.1371%2Fjournal.pone.0112963) (Walker BJ, Abeel T, Shea T, Priest M, Abouelliel A, et al. (2014) Pilon: An Integrated Tool for Comprehensive Microbial Variant Detection and Genome Assembly Improvement. PLoS ONE 9(11): e112963. doi:10.1371/journal.pone.0112963).
 
 ### Input requirements
-Pilon requires an input genome in FASTA format and one or more BAM files containing sequencing reads aligned to the input genome.  The BAM files must be sorted in coordinate order and indexed. For Illumina data, these BAM files are usually produced by an aligner such as BWA (15) or Bowtie 2 (16).  Pilon can use three types of BAM files:
+Pilon requires an input genome in FASTA format and one or more BAM files containing sequencing reads aligned to the input genome.  The BAM files must be sorted in coordinate order and indexed. For Illumina data, these BAM files are usually produced by an aligner such as BWA or Bowtie 2.  Pilon can use three types of BAM files:
 * Fragments: paired read data of short insert size, typically <1 Kbp;
 * Jumps: paired read data of longer insert size, typically >1 Kbp;
 * Unpaired: unpaired sequencing read data.
 
-To use Pilon with default arguments, read length should be 75 bases or longer and total sequence coverage should be 50x or greater, though deeper total coverage of >100x is beneficial. Pilon can also make use of longer reads, such as those from Sanger capillary sequencing, or circular-consensus or error-corrected reads from Pacific Biosciences  (PacBio) sequencing. However, Pilon is not currently tuned to the error model of raw PacBio reads, and their use may introduce false corrections.
+To use Pilon with default arguments, read length is recommended to be 75 bases or longer and total sequence coverage should be 50x or greater, though deeper total coverage of >100x is beneficial. Pilon can also make use of longer reads, such as those from Sanger capillary sequencing, or circular-consensus or error-corrected reads from Pacific Biosciences  (PacBio) sequencing. However, Pilon is not currently tuned to the error model of raw PacBio reads, and their use may introduce false corrections.
 
 Pilon makes extensive use of pairing information when it is available, so paired libraries are highly recommended. Pilon is capable of using paired libraries of any insert size, as it scans the BAMs to compute statistics, including insert size distribution.
 
@@ -32,7 +30,7 @@ Ambiguous bases can occur for several reasons.  If the genome is diploid, this i
 
 Paired read information, especially jumping libraries which span a longer distance, is extremely valuable in helping resolve ambiguous locations due to collapsed repeats.  Pairs for which one read lands inside a repeat element, but the other lands in unique anchoring sequence on the flanks of the repeat help to resolve the true base content of the repeat structure.  Such jump pairs will typically have a higher alignment mapping quality than short-range fragment pairs which lie completely within the repeat because the fragment pairs may not be able to be placed uniquely among the repeats.  Since Pilon uses mapping quality to weigh the evidence from each read, the jumping pairs can often pick the correct haplotype variations of the repeat structure.
 
-Pilon can include corrections to single-base errors in its output genome, and optionally, it can also change ambiguous bases to the allele with the preponderance of evidence.
+Pilon can include corrections to single-base errors in its output genome, and optionally, it can also change ambiguous bases to the allele with the preponderance of evidence or use IUPAC nucleotide codes to encode the alternative alleles.
 
 ### Finding and fixing small indels
 
@@ -56,11 +54,11 @@ When no tandem repeat is detected, the resulting extensions from each side are c
 
 If there are no closures or more than one possible closure, Pilon will identify a consensus extension from each flank. If an optional argument is set to allow opening of new gaps, Pilon will replace the suspicious region with the consensus extensions from each flank and create a gap between them; otherwise, it simply reports that it was unable to find a solution. These reports identify areas which an assembly analyst might wish to investigate manually.
 
-Pilon also attempts to fill gaps between contigs in a scaffold (“captured gaps”) in the input genome. In order to fill captured gaps, Pilon employs the same local reassembly technique described above, treating the gap itself as the “untrusted” region. If there is a unique closure, the gap is filled; otherwise, consensus extensions from each flank are used to reduce the size of the gap. Pilon does not currently attempt to join or break scaffolds. 
+Pilon also attempts to fill gaps between contigs in a scaffold (“captured gaps”) in the input genome. In order to fill captured gaps, Pilon employs the same local reassembly technique described above, treating the gap itself as the “untrusted” region. If there is a unique closure, the gap is filled; otherwise, consensus extensions from each flank are used to reduce the size of the gap. Pilon does not currently attempt to join or break scaffolds.
 
 ### Large collapsed repeat (segmental duplication) detection
 
-Pilon includes heuristics which attempt to flag areas indicative of large (>10 Kbp) collapsed repeats with respect to the input genome.  These areas are identified by looking for large contiguous areas which appear to have double (or higher) read coverage compared to the rest of the genomic element being analyzed. Jump pairs are excluded from this computation, as we have found jump coverage to be far more variable across some genomes. 
+Pilon includes heuristics which attempt to flag areas indicative of large (>10 Kbp) collapsed repeats with respect to the input genome.  These areas are identified by looking for large contiguous areas which appear to have double (or higher) read coverage compared to the rest of the genomic element being analyzed. Jump pairs are excluded from this computation, as we have found jump coverage to be far more variable across some genomes.
 
 In assembly improvement mode, Pilon does not attempt to fix these potentially collapsed regions, but it does report them in its standard output for further investigation. In variant calling applications, large segmental duplications in the sequenced strain with respect to the reference have the same signature as large collapsed repeats in a draft assembly; a duplicated region of the genome will result in double the number of reads covering that sequence.  Pilon’s reporting of large collapsed repeat regions can be used to identify candidate segmental duplications.
 

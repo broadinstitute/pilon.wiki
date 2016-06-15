@@ -1,26 +1,25 @@
 ### Pilon Log Documentation
 
     Pilon version 1.14 Sat Oct 31 14:30:00 2015 -0400
-
-Pilon starts out by printing a version string, which for a normal release is something simple like "version 1.5". However, development/test versions have a more complex version number like above, which means this was built from the 8th commit after version 1.4, with the commit id 468b804.  See "man git-describe" for details. The timestamp is the commit time.
-
     Genome: genome.fasta
     Fixing bases, gaps, local, breaks
 
-Pilon then logs the inputs genome being used and the types of fixes Pilon will attempt; "pilon --help" gives a pretty good description:
-  "bases": try to fix individual bases and small indels;
-  "amb": fix ambiguous bases in fasta output (to most likely alternative).
-  "gaps": try to fill gaps;
-  "local": try to detect and fix local misassemblies;
-  "all": all of the above (default);
-  "none": none of the above; new fasta file will not be written.
-  The following are experimental fix types:
-  "breaks": allow local reassembly to open new gaps (with "local").
-  "novel": assemble novel sequence from unaligned non-jump reads.
+Pilon starts out by printing a version string, which for a normal release is something simple like "version 1.5". Pilon then logs the inputs genome being used and the types of fixes Pilon will attempt; "pilon --help" gives a pretty good description:
+- "bases": try to fix individual bases and small indels;
+- "amb": fix ambiguous bases in fasta output (to most likely alternative).
+- "gaps": try to fill gaps;
+- "local": try to detect and fix local misassemblies;
+- "all": all of the above (default);
+- "none": none of the above; new fasta file will not be written.
+
+The following are experimental fix types:
+- "breaks": allow local reassembly to open new gaps (with "local").
+- "novel": assemble novel sequence from unaligned non-jump reads.
+
 
     Input genome size: 4411708
     Scanning BAMs
-    C1A4BACXX.3.Solexa-126846.aligned.bam: 4651320 reads, 0 filtered, 3432664 mapped, 2551837 proper, 662674 stray, FR 100% 2500+/-1224, max 6172
+    C1A4BACXX.3.Solexa-126846.aligned.bam: 4651320 reads, 0 filtered, 3432664 mapped, 551837 proper, 662674 stray, FR 100% 2500+/-1224, max 6172
     C1A4BACXX.2.Solexa-126846.aligned.bam: 4572660 reads, 0 filtered, 3380490 mapped, 2507108 proper, 662146 stray, FR 100% 2500+/-1225, max 6175
     D1CLVACXX.1.Solexa-125092.aligned.bam: 9219486 reads, 1170850 filtered, 6693087 mapped, 5251563 proper, 1329064 stray, FR 100% 227+/-71, max 439
 
@@ -35,7 +34,7 @@ As Pilon begins to process each region of the genome, it will print the coordina
     jumps C1A4BACXX.2.Solexa-126846.aligned.bam: coverage 41
     frags D1CLVACXX.1.Solexa-125092.aligned.bam: coverage 96
     Total Reads: 14142168, Coverage: 179, minDepth: 18
-  
+
 Pilon then processes all the reads aligned to the region being processed, BAM by BAM, and builds pileups from them.  During the process, it computes the coverage of "valid" reads, which are either aligned unpaired reads, or reads from aligned "proper pairs". The reported coverage is often considerably lower than the raw input coverage. In the TB example here, there are 100x of raw coverage in each jump BAM, and 200x in the frag BAM.  Pilon also computes the mean insert size and standard deviation of the paried BAMs from the valid pairs (e.g., 226 mean, 71 standard deviation for the frags above) . The last line is the total valid coverage, along with the computed minimum depth used to call bases in the pileups (the default cutoff is 10% of the mean depth; see --mindepth in the help string).
 
     Confirmed 4390463 of 4411708 bases (99.52%)
@@ -83,7 +82,7 @@ If "local" and/or "breaks" are among the fixes Pilon is attempting, it will look
 
 `fix break: gi|395136682|gb|CP003248.1|:71573-71589 71584 -0 +37 BreakFix`
 
-The local reassembly for attempted fixes of contiguity breaks are similar in form to those for gap filling. The line starts with the type of fix: “fix break” says this was a local reassembly due to something which looked like a potential misassembly or break in contiguity from the input genome. 
+The local reassembly for attempted fixes of contiguity breaks are similar in form to those for gap filling. The line starts with the type of fix: “fix break” says this was a local reassembly due to something which looked like a potential misassembly or break in contiguity from the input genome.
 
 Next are the coordinates of the region which seemed to be suspicious in the first place, in this case 71573-71589 of the given input FASTA element.  Note that this isn’t necessarily the region ultimately changed by the fix, it is the region which triggered the reassembly in the first place.  Sometimes, the actual fix coordinate may be nearby but outside this region.
 
@@ -94,7 +93,7 @@ Finally, there is a keyword token which describes the nature of the change Pilon
 
 `fix break: gi|395136682|gb|CP003248.1|:104769-104815 104764 -51 +52 BreakFix`
 
-In this case, we have another BreakFix, but the fix is: “starting at location 104764 in the input genome, remove 51 bases and replace them with 52 bases from the local reassembly”.  The details can be found in the .changes and/or VCF files.  It’s not uncommon for a block substitution like this to happen when there is a dense area of smaller changes, but together, they mess up the alignments in that area enough to trigger a local reassembly. 
+In this case, we have another BreakFix, but the fix is: “starting at location 104764 in the input genome, remove 51 bases and replace them with 52 bases from the local reassembly”.  The details can be found in the .changes and/or VCF files.  It’s not uncommon for a block substitution like this to happen when there is a dense area of smaller changes, but together, they mess up the alignments in that area enough to trigger a local reassembly.
 
 `fix break: gi|395136682|gb|CP003248.1|:150638-150879 150894 -0 +86 OpenedGap`
 

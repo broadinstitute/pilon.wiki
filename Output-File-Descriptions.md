@@ -1,14 +1,15 @@
-
-Pilon produces a set of output files named `pilon.*` by default. If the user specified an `--output <prefix>` argument, the output files will be named `<prefix>.*`.
-
-
-## FASTA ("Improved" assembly)
+## Output Files
+Pilon produces a set of output files named `pilon.*` by default. If the user specified an `--output <prefix>` argument, the output files will be named `<prefix>.*`. If the `--outdir <dir>` option is used, all the output files will be placed in the specified directory.
 
 
-Pilon will normally output a fasta file (`pilon.fasta` by default) which contains a version of the assembly in which errors are fixed as specified by the `--fix` option. Pilon renames the sequence headers by appending *_pilon* to each fasta element name. 
+### FASTA ("Improved" assembly)
 
-## Changes
 
+Pilon will normally output a fasta file (`pilon.fasta` by default) which contains a version of the assembly in which errors are fixed as specified by the `--fix` option. Pilon renames the sequence headers by appending *_pilon* to each FASTA element name.
+
+If the `--iupac` argument is given, Pilon will use [IUPAC nucleotide codes](http://www.bioinformatics.org/sms/iupac.html) in the output FASTA file to represent ambiguous bases and/or heterozygous SNPs.
+
+### Changes
 
 If run with the `--changes` argument, Pilon produces a file (`pilon.changes` by default) containing a space-delimited record of every change made in the assembly as instructed by the `--fix` option. The format for the file is as follows:
 
@@ -23,18 +24,18 @@ These headers are further described in the table below:
 | Original Sequence | The sequence in the original fasta file that was flagged by pilon for a change | . |
 | New Sequence | The sequence in the pilon fasta file that was inserted or deleted by pilon to fix the assembly | GGCCAGTCCACAACAAGGCAAACATACCAACGCCCACGGCTATCT |
 
-A period (`.`) will be used to represent blank fields for original or new sequence. Using the examples in the table above, a pilon change file record would appear as follows:
+A period (`.`) will be used to represent blank fields for original or new sequence. Using the examples in the table above, the pilon change file record would appear as follows:
 
 `scaffold00003:690754 scaffold00003_pilon:690809-690853 . GGCCAGTCCACAACAAGGCAAACATACCAACGCCCACGGCTATCT`
 
 In this case, pilon did not remove any sequence from at position *690754* in *scaffold00003* of the original assembly, but inserted 45 bases and wrote the output to the pilon fasta file at coordinates *690809-690853* in *scaffold00003_pilon*.
 
 
-## VCF
+### VCF
 
-Pilon variant output is stored in a file named `pilon.vcf` by default (if `--output` is specified, the file will be named `<output>.vcf`).
+If the `--vcf` option is specified, Pilon variant output is stored in a file named `pilon.vcf` by default (if `--output` is specified, the file will be named `<output>.vcf`).
 
-#### Pileups
+#### VCF Pileups
 
 Calls are classified by small number VCF FILTER tags:
 
@@ -52,7 +53,7 @@ Pilon includes many computed values in the VCF `INFO` field; here is an example 
 | Example | Description |
 |---------|-------------|
 | DP=38 | Depth of valid reads in pileup (not invalid pair; not soft-clipped) |
-| TD=144 | Total Depth, including reads excluded from pileups |
+| TD=55 | Total Depth, including reads excluded from pileups |
 | BQ=25 | Mean base base quality in pileup |
 | MQ=19 | Mean mapping quality in pileup |
 | QD=2 | Quality normalized to depth; meant to give a sense of how confident the base call is. |
