@@ -30,7 +30,7 @@ Pilon's documentation:
 
 Binary and source releases can be found at <https://github.com/broadinstitute/pilon/releases>
 
-Pilon is free software: you can redistribute it and/or modify it 
+Pilon is free software: you can redistribute it and/or modify it
 under the terms of the [GNU General Public LIcense version 2](http://www.gnu.org/licenses/gpl-2.0.html)
 as published by the Free Software Foundation.
 
@@ -39,7 +39,7 @@ but WITHOUT ANY WARRANTY; without even the implied warranty of
 MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 GNU General Public License for more details.
 
-Pilon source and documentation are Copyright 2012-2014 Broad Institute.
+Pilon source and documentation are Copyright 2012-2016 Broad Institute.
 
 ### Mailing List
 
@@ -47,7 +47,7 @@ For announcements, questions, discussion, problem reports, etc., subscribe to th
 
 ### Citation
 
-If you use Pilon for published work, please cite the Pilon paper in PloS ONE: <http://www.plosone.org/article/info%3Adoi%2F10.1371%2Fjournal.pone.0112963>
+If you use Pilon for published work, please cite the [Pilon paper in PloS ONE](http://www.plosone.org/article/info%3Adoi%2F10.1371%2Fjournal.pone.0112963):
 
-**Citation:** 
+**Citation:**
 Bruce J. Walker, Thomas Abeel, Terrance Shea, Margaret Priest, Amr Abouelliel, Sharadha Sakthikumar, Christina A. Cuomo, Qiandong Zeng, Jennifer Wortman, Sarah K. Young, Ashlee M. Earl (2014) Pilon: An Integrated Tool for Comprehensive Microbial Variant Detection and Genome Assembly Improvement. PLoS ONE 9(11): e112963. doi:10.1371/journal.pone.0112963
