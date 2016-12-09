@@ -56,6 +56,8 @@ Pilon's command line options are described below, which is also the output from 
     java -Xmx16G -jar <pilon.jar>
 
 to allocate 16GB to the JVM.
+
+
     Usage: pilon --genome genome.fasta [--frags frags.bam] [--jumps jumps.bam] [--unpaired unpaired.bam]
                  [...other options...]
            pilon --help for option details 
